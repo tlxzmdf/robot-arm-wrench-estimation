@@ -1,0 +1,15 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+
+
+# Local experiment recordings and generated output
+/data/**/*.jsonl
+/data/**/*.csv
+/data/**/*.log
+/data/**/*.done
+/data/**/*.png
+/data/static_hold_wrench/
+/data/wrench_compare/

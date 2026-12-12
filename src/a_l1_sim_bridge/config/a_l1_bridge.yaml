@@ -1,0 +1,14 @@
+command_to_effort_node:
+  ros__parameters:
+    use_sim_time: true
+
+    command_timeout: 0.2
+    command_topic: /a_l1/joint_command
+    joint_state_topic: /joint_states
+    effort_topic: /arm_effort_controller/commands
+
+    effort_limits: [9.0, 9.0, 9.0, 1.6, 1.6, 1.6]
+
+    use_parameter_gains: false
+    default_kp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    default_kd: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

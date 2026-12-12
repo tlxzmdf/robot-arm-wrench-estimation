@@ -1,0 +1,81 @@
+cartesian_impedance_node:
+  ros__parameters:
+    base_frame: base_link
+    tip_frame: tool
+    joint_state_topic: /joint_states
+    desired_pose_topic: /a_l1/cartesian/desired_pose
+    desired_twist_topic: /a_l1/cartesian/desired_twist
+    command_topic: /a_l1/joint_command
+
+    control_rate: 200.0
+    integration_dt: 0.005
+    joint_state_timeout: 0.1
+    desired_twist_timeout: 0.1
+    velocity_filter_cutoff_hz: 50.0
+
+    # Optional conversion of raw motor velocity feedback to rad/s.
+    # Disabled by default. For joints 4-6, pi/180 converts deg/s to rad/s.
+    velocity_unit_conversion_enabled: false
+    velocity_conversion_coefficients: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    model_gravity_scale: 1.0
+
+    # Constant-velocity sensor prediction; actuator delay is NOT compensated.
+    # False still publishes prediction diagnostics, but control uses measured q.
+    # Delay is estimated acquisition-to-controller-callback latency (seconds).
+    # It is not measured from the current bridge's publication timestamp.
+    sensor_delay_compensation_enabled: false
+    sensor_delay: 0.040
+    sensor_prediction_max_time: 0.050
+    sensor_prediction_max_delta: [0.03, 0.03, 0.03, 0.03, 0.03, 0.03]  # rad
+
+    # First-generation resolved-rate Cartesian controller.
+    # task_velocity = desired_velocity + Kp * pose_error
+    #                 + Kd * (desired_velocity - measured_velocity)
+    kp_position: 5.0
+    kp_orientation: 5.0
+    kd_linear: 0.3
+    kd_angular: 0.3
+
+    # Cartesian integral feedback. The gains are initially zero for safe tuning.
+    integral_position_gain: [0.0, 0.0, 0.0]
+    integral_orientation_gain: [0.0, 0.0, 0.0]
+    integral_position_activation_error: 0.05        # 5 cm
+    integral_orientation_activation_error: 1.1235987756  # 30°
+
+    integral_position_deadzone: 0.01               # 0.5 cm
+    integral_orientation_deadzone: 0.0149065850      # 2°
+
+    integral_position_limit: 5.02
+    integral_orientation_limit: 5.10
+
+    # Disable and reset Cartesian integration when a measured joint jump occurs.
+    integral_jump_guard_enabled: false
+    integral_jump_velocity_threshold: [1.80, 1.40, 1.40, 1.50, 1.50, 1.50]
+    integral_jump_recovery_velocity: [0.25, 0.25, 0.25, 1.25, 1.25, 1.25]
+    integral_jump_holdoff: 0.05
+    integral_jump_recovery_time: 0.05
+
+    # dq_des = J^T * (J*J^T + damping^2*I)^-1 * task_velocity
+    damping: 0.1
+    max_joint_velocity: 0.5
+
+    # Additional real-robot safety limits retained from the previous controller.
+    max_position_error: 0.05
+    max_orientation_error: 0.50
+
+    # tau = model_gravity_scale * G(q) + Ku*dq_des - D*dq_measured
+    ku: [4.0, 4.0, 4.0, 0.5, 0.5, 0.5]
+    joint_damping: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+
+    # Soft static-friction compensation, in joint coordinates and Nm.
+    # Start at zero until the breakaway torque has been measured.
+    static_friction_torque: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    friction_velocity_deadband: 0.01
+    friction_velocity_epsilon: 0.02
+    friction_window_size: 15
+    friction_intent_on_threshold: 0.1
+    friction_intent_off_threshold: 0.008
+    friction_intent_consistency_ratio: 0.85
+
+    max_torque: [9.0, 9.0, 9.0, 1.6, 1.6, 1.6]
+    max_torque_rate: [50.0, 50.0, 50.0, 40.0, 40.0, 40.0]

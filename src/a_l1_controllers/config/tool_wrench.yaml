@@ -1,0 +1,20 @@
+tool_wrench_node:
+  ros__parameters:
+    # One-pole blend on the published wrench. 0.2 at the joint-state rate.
+    filter_alpha: 0.2
+    # Damping on singular values that clear singular_threshold. Zero keeps a
+    # simulated contact exact. Directions below the threshold use lambda_singular.
+    lambda: 0.0
+    singular_threshold: 0.05
+    lambda_singular: 0.08
+    tip_frame: tool
+    # Ridge weight toward the URDF mass and first moment when a static hold is captured.
+    mass_prior: 40.0
+    moment_prior: 2500.0
+    # Keep an updated center of mass inside the real link.
+    mass_scale_min: 0.85
+    mass_scale_max: 1.15
+    com_shift_limit: 0.02
+    # capture_unloaded accepts only a static pose whose motor torque holds the arm.
+    hold_speed_limit: 0.05
+    hold_torque_ratio: 0.35

@@ -1,0 +1,21 @@
+# MIT position impedance adapted from the tuned student-arm controller:
+#   arm/windylab_ws/src/arm-platform/config/stabilization_hw_student_arm.yaml
+# That arm has seven joints. This robot has six, so joint7 (kp 1.0, kd 0.10)
+# is omitted. Feed-forward torque uses this robot's per-joint limits, not the
+# student arm's single 9 Nm cap.
+mit_stabilization_node:
+  ros__parameters:
+    q_des: [0.01201629638671875, 0.5693902969360352, -0.7696266174316406, 1.5322430888798554, 0.8665317197634151, -0.0027619361877441405]
+    kp: [60.0, 60.0, 60.0, 2.5, 2.5, 2.5]
+    kd: [2.2, 2.2, 2.2, 0.45, 0.45, 0.45]
+    torque_limit: [9.0, 9.0, 9.0, 1.6, 1.6, 1.6]
+    lower_limit: [-4.0, -3.14, -1.65, -4.0, -2.0, -4.0]
+    upper_limit: [4.0, 1.60, 1.57, 4.0, 2.0, 4.0]
+    # Move from the pose captured at arming to q_des. The bridge also ramps
+    # gains for one second while holding the measured pose.
+    approach_duration: 2.0
+    publish_rate: 100.0
+    # Keep commanding through a short joint-state gap so the bridge watchdog
+    # does not treat one late feedback frame as a lost MIT stream.
+    joint_state_timeout: 0.5
+    tip_frame: tool

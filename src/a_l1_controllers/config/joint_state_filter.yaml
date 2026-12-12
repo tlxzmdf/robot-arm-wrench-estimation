@@ -1,0 +1,16 @@
+joint_state_filter_node:
+  ros__parameters:
+    input_topic: /joint_states
+    output_topic: /a_l1/filtered_joint_states
+
+    # First-order low-pass cutoff frequency in Hz.
+    cutoff_frequency_hz: 5.0
+
+    # Position is left raw by default to avoid adding position delay.
+    filter_position: true
+    filter_velocity: true
+    filter_effort: true
+
+    # Maximum callback interval used for filter coefficient calculation.
+    # A long pause will not create a large filter state jump.
+    max_dt: 0.1

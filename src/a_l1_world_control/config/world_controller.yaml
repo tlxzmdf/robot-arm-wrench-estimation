@@ -1,0 +1,53 @@
+a_l1_world_controller:
+  ros__parameters:
+    world_frame: world
+    base_frame: base_link
+    tool_frame: tool
+
+    body_pose_topic: /vrpn_mocap/arm_body/pose
+    tool_pose_topic: /vrpn_mocap/arm_endeffector/pose
+    joint_state_topic: /joint_states
+    desired_pose_topic: /a_l1_world_control/desired_tool_pose
+
+    command_topic: /a_l1/joint_command
+    measured_pose_topic: /a_l1_world_control/tool_pose_measured
+    active_target_topic: /a_l1_world_control/tool_pose_desired
+    error_topic: /a_l1_world_control/tool_error
+    state_topic: /a_l1_world_control/state
+
+    control_period: 0.01
+    integration_dt: 0.01
+
+    # Pose-only Cartesian feedback. Raw mocap velocity and acceleration are not used.
+    kp_position: 2.0
+    kp_orientation: 1.0
+    max_linear_correction: 0.15
+    max_angular_correction: 0.5
+
+    jacobian_damping: 0.10
+    singularity_soft_threshold: 0.08
+    singularity_extra_damping: 0.20
+    # Zero disables the hard singularity fault. Damped least squares remains active.
+    minimum_singular_value: 0.0
+
+    # First-order low-pass filter for motor joint velocity used by joint damping.
+    joint_velocity_filter_cutoff_hz: 15.0
+
+    # tau = gravity_scale * G(q, body attitude) + Ku * dq_des - D * dq_filtered
+    gravity_scale: 1.0
+    world_gravity: [0.0, 0.0, -9.81]
+    ku: [3.0, 3.0, 3.0, 0.3, 0.3, 0.3]
+    joint_damping: [0.15, 0.15, 0.15, 0.1, 0.1, 0.1]
+
+    max_joint_velocity: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+    max_torque: [9.0, 9.0, 9.0, 1.6, 1.6, 1.6]
+    joint_limit_margin: 0.02
+
+    mocap_timeout: 0.50
+    joint_state_timeout: 0.10
+    maximum_pose_time_skew: 0.03
+    maximum_position_jump: 0.20
+    maximum_orientation_jump: 0.52
+
+    # Safest startup: enabling captures the currently measured tool pose.
+    capture_current_pose_on_enable: true

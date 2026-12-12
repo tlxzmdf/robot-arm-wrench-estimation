@@ -1,0 +1,43 @@
+a_l1_hardware_bridge:
+  ros__parameters:
+    port_name: /dev/ttyUSB0
+    baud_rate: 921600
+    serial_timeout_ms: 10
+    control_period: 0.01
+
+    command_topic: /a_l1/joint_command
+    joint_state_topic: /joint_states
+
+    # Master safety lock. True only permits the arm service; startup remains DISARMED.
+    enable_motor_output: false
+    # After this gap the bridge freezes the measured pose and stays ARMED.
+    # Explicit disarm is still the only way to turn motor output off.
+    command_timeout: 0.8
+    feedback_timeout: 0.5
+
+    # Arming holds the measured pose while gains and feed-forward torque ramp up.
+    arming_ramp_duration: 1.0
+    disarming_ramp_duration: 1.0
+    arming_max_position_error: 3.2
+    arming_max_velocity: 0.5
+
+    # A-L1-GAMMA six-axis limits. The seventh Protocol V1 slot is reserved.
+    # Joint 2/3 include the small overshoot a limp fold reaches past the
+    # nominal stop, so the arm can arm there and return to the hold pose.
+    lower_limit: [-4.0, -3.14, -1.65, -4.0, -2.0, -4.0]
+    upper_limit: [4.0, 1.60, 1.57, 4.0, 2.0, 4.0]
+    max_velocity: [25.0, 25.0, 25.0, 15.0, 15.0, 15.0]
+
+    # Torque stays at the motor ratings. Position gains are the values tuned on
+    # the student arm (stabilization_hw_student_arm.yaml); the previous
+    # conservative clamp is kept here:
+    #   max_kp: [5.0, 5.0, 5.0, 1.0, 1.0, 1.0]
+    #   max_kd: [2.0, 2.0, 2.0, 0.5, 0.5, 0.5]
+    max_torque: [9.0, 9.0, 9.0, 1.6, 1.6, 1.6]
+    max_kp: [60.0, 60.0, 60.0, 2.5, 2.5, 2.5]
+    max_kd: [2.2, 2.2, 2.2, 0.5, 0.5, 0.5]
+
+    # q_ros = joint_direction * q_motor + joint_offset.
+    # Confirm both arrays with motor output disabled before arming the robot.
+    joint_direction: [1.0, 1.0, 1.0, -1.0, -1.0, -1.0]
+    joint_offset: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

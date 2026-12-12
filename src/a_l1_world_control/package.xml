@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>a_l1_world_control</name>
+  <version>0.1.0</version>
+  <description>World-frame pose controller for the six-axis A-L1 arm using VRPN mocap feedback.</description>
+  <maintainer email="yaolei_shen@outlook.com">sheny</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>ament_index_cpp</depend>
+  <depend>a_l1_description</depend>
+  <depend>a_l1_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>pinocchio</depend>
+  <depend>eigen3_cmake_module</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

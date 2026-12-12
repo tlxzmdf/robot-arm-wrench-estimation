@@ -1,0 +1,15 @@
+joint_impedance_node:
+  ros__parameters:
+    q_des: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    dq_des: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+    # Conservative commissioning gains; tune only after feedback is verified.
+    kp: [0.5, 0.5, 0.5, 0.1, 0.1, 0.1]
+    kd: [0.5, 0.5, 0.5, 0.02, 0.02, 0.02]
+    ki: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    integral_torque_limit: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    integral_activation_error: 0.2
+    integral_dead_zone: 0.03
+    joint_state_timeout: 0.1
+    publish_rate: 100.0
+

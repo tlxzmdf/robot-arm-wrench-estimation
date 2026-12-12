@@ -1,0 +1,12 @@
+joystick_cartesian_bridge:
+  ros__parameters:
+    input_topic: /rc/desired/arm
+    pose_topic: /a_l1/cartesian/desired_pose
+    twist_topic: /a_l1/cartesian/desired_twist
+    rpy_topic: /a_l1/joystick/target_rpy
+    frame_id: base_link
+    position_shift: [0.0, 0.0, 0.0]
+    publish_rate: 20.0
+    input_timeout: 0.2
+    max_linear_speed: 0.25
+    max_angular_speed: 0.8
